@@ -11,7 +11,8 @@ import path from "node:path";
 
 const CONFIG = {
   base: process.env.SITE_URL || "https://elevenlabs.io",
-  headless: process.env.HEADLESS === "1",
+  // Headed only: the CAPTCHA must be solved in a visible browser.
+  headless: false,
   reuseSession: process.env.REUSE_SESSION === "1",
   manualSignup: process.env.MANUAL_SIGNUP === "1",
   shotsDir: "shots",
@@ -486,7 +487,10 @@ async function main() {
     log("reusing saved session", statePath);
   }
 
-  browser = await chromium.launch({ headless: CONFIG.headless });
+  if (process.env.HEADLESS === "1") {
+    log("HEADLESS=1 ignored — the CAPTCHA needs a visible browser; launching headed.");
+  }
+  browser = await chromium.launch({ headless: false });
   const context = await browser.newContext({
     viewport: { width: 1366, height: 900 },
     storageState: haveState ? statePath : undefined,

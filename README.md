@@ -10,6 +10,8 @@ Automates the full signup-to-API-key journey on `elevenlabs.io` for onboarding/t
 - opens **Developers → API Keys** and creates a key with endpoint permissions enabled,
 - saves the one-time `sk_...` secret.
 
+> **Headed only — do not run headless.** The CAPTCHA must be solved manually, so the browser has to stay visible. Running with `HEADLESS=1` cannot clear the CAPTCHA and will time out.
+
 ## What it does, step by step
 
 1. **New mailbox** — creates a fresh account on mail.tm and prints the address/password.
@@ -38,11 +40,13 @@ Automates the full signup-to-API-key journey on `elevenlabs.io` for onboarding/t
 npm install
 npx playwright install chromium   # only needed the first time
 
-# 2. Run (a visible browser opens — solve the CAPTCHA there)
+# 2. Run — a visible browser opens; solve the CAPTCHA there
 npm start
 ```
 
 When the run finishes, the key is printed and written to `out/`.
+
+> Always run headed (`npm start`). The browser window must stay visible so you can solve the CAPTCHA; the script waits, then continues automatically.
 
 ### Reuse an existing account (skip signup)
 
@@ -65,7 +69,7 @@ npm start
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `HEADLESS` | `0` | `1` = headless. Not recommended: the CAPTCHA needs a visible browser. |
+| `HEADLESS` | — | **Ignored.** The script always launches headed so you can solve the CAPTCHA. |
 | `SITE_URL` | `https://elevenlabs.io` | Base site URL. |
 | `OTP_TIMEOUT_MS` | `180000` | How long to wait for the verification email. |
 | `REUSE_SESSION` | `0` | `1` = reuse `out/session.json` instead of signing up again. |
