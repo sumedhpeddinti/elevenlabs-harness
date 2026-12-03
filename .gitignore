@@ -1,0 +1,6 @@
+node_modules/
+out/
+shots/
+*.log
+.env
+api_key.txt

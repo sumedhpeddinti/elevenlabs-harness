@@ -1,0 +1,16 @@
+{
+  "name": "elevenlabs-onboarding-flow",
+  "version": "1.0.0",
+  "description": "Temp mailbox -> signup -> login -> API key claim workflow (ElevenLabs, testing my own site)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}
